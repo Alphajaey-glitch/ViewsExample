@@ -20,10 +20,18 @@
     </head>
     <body>
         <h1>Welcome</h1>
-    @foreach(var person in people)
+    @for(int i = 0; i < 2; i++)
     {
+        Person person = people[i];
+        <text>Hello to</text>
         <div>
-            @person.Name
+        @person.Name
+        <span>, </span>
+        <span>@person.PersonGender</span>
+            @if (person.DateOfBirth.HasValue)
+            {
+                <span>@person.DateOfBirth.Value.ToString("MM/dd/yyyy")</span>
+            }
         </div>
     }
         
