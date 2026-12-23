@@ -5,26 +5,30 @@
     <head>
         <title>@ViewData["appTitle"]</title>
         <meta charset="utf-8" />
+        <link href="~/StyleSheet.css" rel="stylesheet"/>
     </head>
     <body>
-        
+        <div class="page-content">
         <h1>Welcome</h1>
         @{
             List<Person>? people = (List<Person>?)ViewData["people"];
         }
-        
-        @foreach(var person in people)
+
+        @foreach (var person in people)
         {
-            <div>
-            @person.Name
-            <span>, </span>
-            <span>@person.PersonGender</span>
+            <div class="box">
+                @person.Name
+                <span>, </span>
+                <span>@person.PersonGender</span>
                 @if (person.DateOfBirth.HasValue)
                 {
                     <span>@person.DateOfBirth.Value.ToString("MM/dd/yyyy")</span>
                 }
             </div>
         }
+        </div>
+        
+        
         
 
         
