@@ -3,34 +3,34 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>@ViewData["appTitle"]</title>
+        <title>@ViewBag.appTitle</title>
         <meta charset="utf-8" />
         <link href="~/StyleSheet.css" rel="stylesheet"/>
     </head>
     <body>
         <div class="page-content">
         <h1>Welcome</h1>
-        @{
-            List<Person>? people = (List<Person>?)ViewData["people"];
-        }
 
-        @foreach (var person in people)
+        @foreach (Person person in ViewBag.people)
         {
-            <div class="box">
-                @person.Name
-                <span>, </span>
-                <span>@person.PersonGender</span>
-                @if (person.DateOfBirth.HasValue)
-                {
-                    <span>@person.DateOfBirth.Value.ToString("MM/dd/yyyy")</span>
-                }
+            <div class="box float-left w-50">
+                <h3>@person.Name</h3>
+                <table class="table w-100">
+                    <tbody>
+                        <tr>
+                            <td>Gender</td>
+                            <td>@person.PersonGender</td>
+                        </tr>
+                        <tr>
+                            <td>Date Of Birth</td>
+                            <td>@person.DateOfBirth</td>
+                            <td>@person.DateOfBirth.Value.ToString("MM/dd/yyyy")</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         }
         </div>
-        
-        
-        
 
-        
     </body>
 </html>
