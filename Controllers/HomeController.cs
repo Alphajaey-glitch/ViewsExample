@@ -22,6 +22,24 @@ namespace ViewsExample.Controllers
             
             return View(people);
         }
+        [Route("/details/{name}")]
+        public IActionResult Details(string? name)
+        {
+            if (name == null)
+            {
+                return Content("Name can't be null");
+            }
+            List<Person> people = new List<Person>()
+            {
+                new Person(){ Name = "John", DateOfBirth = DateTime.Parse("2000-07-01"), PersonGender = Gender.Male },
+                new Person(){ Name = "Linda", DateOfBirth = DateTime.Parse("2005-05-06"), PersonGender = Gender.Female },
+                new Person(){ Name = "Susan", DateOfBirth = DateTime.Parse("2007-12-31"), PersonGender = Gender.Other }
+
+            };
+            var person = people.Where(p => p.Name == name).FirstOrDefault();
+
+            return View(person);
+        }
     }
 }
  
