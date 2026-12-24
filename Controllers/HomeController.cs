@@ -19,8 +19,8 @@ namespace ViewsExample.Controllers
                 new Person(){ Name = "Susan", DateOfBirth = DateTime.Parse("2007-12-31"), PersonGender = Gender.Other }
 
             };
-            ViewData["people"] = people;
-            return View();
+            
+            return View(people);
         }
     }
 }
