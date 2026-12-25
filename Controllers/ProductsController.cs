@@ -2,10 +2,13 @@
 
 namespace ViewsExample.Controllers
 {
+    [Controller]
     public class ProductsController : Controller
     {
-        public IActionResult Index()
+        [Route("/all-products")]
+        public IActionResult All()
         {
+            ViewBag.Title = "All Products";
             return View();
         }
     }

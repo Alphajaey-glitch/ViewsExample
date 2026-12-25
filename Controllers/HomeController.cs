@@ -62,6 +62,12 @@ namespace ViewsExample.Controllers
             };
             return View(personAndProductWrapper);
         }
+        [Route("home/all-products")]
+        public IActionResult All()
+        {
+            ViewBag.Title = "All Products";
+            return View();
+        }
     }
 }
  
