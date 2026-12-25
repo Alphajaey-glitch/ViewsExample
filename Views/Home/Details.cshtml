@@ -10,19 +10,22 @@
         <body>
             <div class="page-content">
                 <h1>Person Details</h1>
+                <div class="box w-50">
                 <h3>@Model.Name</h3>
-                <table>
+                <table class="table">
                     <tbody>
                         <tr>
                             <td>Gender</td>
                             <td>@Model.PersonGender</td>
                         </tr>
-                    <tr>
-                        <td>Date of Birth</td>
-                        <td>@Model.DateOfBirth?.ToString("MM-dd-yyyy")</td>
-                    </tr>
+                        <tr>
+                            <td>Date of Birth</td>
+                            <td>@Model.DateOfBirth?.ToString("MM-dd-yyyy")</td>
+                        </tr>
                     </tbody>
                 </table>
+                </div>
+                <a href="/home">Back to Persons</a>
             </div>
             
         </body>

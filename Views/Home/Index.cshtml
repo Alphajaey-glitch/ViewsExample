@@ -2,14 +2,14 @@
 @model List<Person>
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>@ViewBag.appTitle</title>
-        <meta charset="utf-8" />
-        <link href="~/StyleSheet.css" rel="stylesheet"/>
-    </head>
-    <body>
-        <div class="page-content">
-        <h1>Welcome</h1>
+<head>
+    <title>@ViewBag.appTitle</title>
+    <meta charset="utf-8" />
+    <link href="~/StyleSheet.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="page-content">
+        <h1>Persons</h1>
 
         @foreach (Person person in Model)
         {
@@ -28,9 +28,14 @@
                         </tr>
                     </tbody>
                 </table>
+                <div><a href="/details/@person.Name">Details</a></div>
+
             </div>
         }
+        <div>
+            <a href="/person-with-product">Person with Product</a>
         </div>
+    </div>
 
-    </body>
+</body>
 </html>

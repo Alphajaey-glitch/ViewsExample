@@ -40,6 +40,28 @@ namespace ViewsExample.Controllers
 
             return View(person);
         }
+        [Route("/person-with-product")]
+        public IActionResult PersonWithProduct()
+        {
+            Person person = new Person()
+            {
+                Name = "Sara",
+                PersonGender = Gender.Female,
+                DateOfBirth = Convert.ToDateTime("2004-07-01")
+            };
+            Product product = new Product()
+            {
+                ProductId = 1,
+                ProductName = "Air Conditioner"
+            };
+
+            PersonAndProductWrapper personAndProductWrapper = new PersonAndProductWrapper()
+            {
+                PersonData = person,
+                ProductData = product
+            };
+            return View(personAndProductWrapper);
+        }
     }
 }
  
